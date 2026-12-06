@@ -1,8 +1,15 @@
+from pathlib import Path
+import os
+
+DATA_FILE = Path(os.environ.get("ECOMMERCE_DATA", Path(__file__).parent / "data" / "Week 5 Assignment.xlsx"))
+if not DATA_FILE.is_file():
+    raise SystemExit(f"Missing original coursework input: {DATA_FILE}. See REPRODUCIBILITY.md.")
+
 # q2 Graphical and numerical summaries
 import pandas as pd
 
 # Read the data from the Excel file
-df = pd.read_excel("Week 5 Assignment.xlsx")
+df = pd.read_excel(DATA_FILE)
 
 # Assuming the data structure remains the same, calculate descriptive statistics
 time_stats = df["Time (min)"].describe()
@@ -23,7 +30,7 @@ print(amount_stats)
 import pandas as pd
 
 # Read the data from the Excel file
-df = pd.read_excel("Week 5 Assignment.xlsx")
+df = pd.read_excel(DATA_FILE)
 
 # Group data by day of the week and calculate statistics
 day_groups = df.groupby("Day")
@@ -42,7 +49,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # Load data
-df = pd.read_excel("Week 5 Assignment.xlsx")
+df = pd.read_excel(DATA_FILE)
 
 # Create scatter plot
 plt.figure(figsize=(10, 6))
@@ -63,7 +70,7 @@ print("Sample Correlation Coefficient:", correlation)
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
-df = pd.read_excel("Week 5 Assignment.xlsx")
+df = pd.read_excel(DATA_FILE)
 plt.figure(figsize=(10, 6))
 plt.scatter(df["Pages Viewed"], df["Amount Spent ($)"])
 plt.xlabel("Number of Pages Viewed")
@@ -80,7 +87,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # Load your data
-df = pd.read_excel("Week 5 Assignment.xlsx")
+df = pd.read_excel(DATA_FILE)
 
 # Choose relevant columns
 x = df["Pages Viewed"]

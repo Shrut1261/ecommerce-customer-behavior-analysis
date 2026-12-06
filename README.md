@@ -1,3 +1,5 @@
+[Setup, inputs and validation](REPRODUCIBILITY.md)
+
 # ABC Company: Customer Online Shopping Behavior Analysis by **Shrut Dineshbhai Prajapati**  ( Statistics Lab )
 
 ---
